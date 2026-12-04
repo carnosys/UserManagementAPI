@@ -1,0 +1,66 @@
+@UserManagementAPI_HostAddress = http://localhost:5151
+@userId = 1
+@bearerToken = {{$dotenv API_BEARER_TOKEN}}
+
+### Check API health
+GET {{UserManagementAPI_HostAddress}}/api/health
+Accept: application/json
+Authorization: Bearer {{bearerToken}}
+
+###
+
+### List users
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer {{bearerToken}}
+
+###
+
+### Get a user
+GET {{UserManagementAPI_HostAddress}}/api/users/{{userId}}
+Accept: application/json
+Authorization: Bearer {{bearerToken}}
+
+###
+
+### Create a user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{bearerToken}}
+
+{
+  "name": "Alex Morgan",
+  "email": "alex.morgan@example.com"
+}
+
+###
+
+### Update a user
+PUT {{UserManagementAPI_HostAddress}}/api/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{bearerToken}}
+
+{
+  "name": "Alex Morgan",
+  "email": "alex.updated@example.com"
+}
+
+###
+
+### Delete a user
+DELETE {{UserManagementAPI_HostAddress}}/api/users/{{userId}}
+Authorization: Bearer {{bearerToken}}
+
+###
+
+### Get a missing user (expect 404)
+GET {{UserManagementAPI_HostAddress}}/api/users/999999
+Accept: application/json
+Authorization: Bearer {{bearerToken}}
+
+###
+
+### Invalid bearer token (expect 401)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer invalid-token
